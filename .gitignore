@@ -3,3 +3,4 @@ __pycache__/
 unsloth_logs/
 *.gguf
 *.bin
+.env
