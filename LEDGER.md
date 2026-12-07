@@ -20,5 +20,6 @@ This file serves as a chronological log of all development work, experiments, an
 *   Created context files for all subdirectories.
 *   Added `LEDGER.md` reference to `agents/AGENTS.md`.
 *   Created `docs/workspace-mainifest.json`, a condensed context file for the directory.
-*   Developed the first batch of scripts for workspace operational efficiency (from `scripts`: `benchmark.py`, `fetch_context.py`, `run_inference.ps1`, and `unsloth_cli.ps1`).
-*   `unsloth_cli` is a configured script to run and chat to harnessed, but limited, models through Powershell without a coding agent layer.
+*   Started on the first batch of scripts for workspace operational efficiency (from `scripts`: `benchmark.py`, `fetch_context.py`, `run_inference.ps1`, and `unsloth_cli.ps1`).
+*   `fetch_context.py` is a very light RAG script for less processing time when figuring out context upon inference.
+*   `unsloth_cli.ps1` is a configured script to run and chat to harnessed, but limited, models through Powershell without a coding agent layer.
