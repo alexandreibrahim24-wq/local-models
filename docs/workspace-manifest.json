@@ -1,0 +1,36 @@
+{
+  "workspace_name": "local-models",
+  "last_updated": "2026-12-06",
+  "structure": {
+    "agents": {
+      "description": "Governance and behavioral guidelines",
+      "files": ["AGENTS.md"]
+    },
+    "data": {
+      "description": "Datasets used for testing and training",
+      "subdirs": ["raw", "processed", "synthetic"]
+    },
+    "docs": {
+      "description": "Documentation and strategic roadmaps",
+      "files": ["index.md", "workspace-agent-configuration.md"]
+    },
+    "models": {
+      "description": "Local storage for model weights (.gguf)",
+      "note": "Git-ignored"
+    },
+    "notebooks": {
+      "description": "Jupyter/Colab notebooks for ML experiments"
+    },
+    "results": {
+      "description": "Experimental lab notebook",
+      "subdirs": ["logs", "metrics"]
+    },
+    "scripts": {
+      "description": "Automation and utility scripts",
+      "files": []
+    },
+    "tests": {
+      "description": "Model integrity and performance verification"
+    }
+  }
+}

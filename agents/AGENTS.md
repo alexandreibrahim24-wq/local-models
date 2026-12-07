@@ -17,7 +17,7 @@ The workspace is actively experimenting with **Context Management**.
 *   **Do not assume the entire workspace is in your active context.**
 *   Use tools to read only the files necessary for the current task.
 *   Help the user implement **Context Condensation**—summarizing large files or histories into compact briefings.
-*   Be mindful of the `64K` token requirement for Claude Code compatibility.
+*   Be mindful of the `64K` token requirement for agentic harness compatibility.
 
 ### 3. Data Privacy & Security
 This is a privacy-first workspace.
@@ -34,6 +34,7 @@ Treat every experiment as a formal test.
 *   `README.md`: Project overview and hardware specs.
 *   `docs/workspace-agent-configuration.md`: The strategic roadmap for AI optimization.
 *   `docs/index.md`: Documentation index.
+*   `LEDGER.md`: Daily log of development, experiments, and progress.
 
 ---
 *End of Briefing.*

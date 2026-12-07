@@ -1,0 +1,24 @@
+# Project Ledger
+
+This file serves as a chronological log of all development work, experiments, and milestones achieved within this workspace.
+
+## 📅 Progress Log
+
+*Use this section to document daily activities, findings, and decisions.*
+
+### [2027-12-04]
+*   Creation and initialization of workspace and repository.
+*   Chose `Gemma-4-26B-A4B-it-qat-GGUF:UD-Q4_K_XL` as the main assitant model.
+*   Workspace planning and goal-setting completed.
+
+### [2027-12-05]
+*   Added a full structure for the workspace, with all necessary subfolders.
+*   Created `agents/AGENTS.md` as the main file to load the "brain" of this workspace.
+
+### [2026-12-07]
+*   Initialized workspace documentation structure.
+*   Created context files for all subdirectories.
+*   Added `LEDGER.md` reference to `agents/AGENTS.md`.
+*   Created `docs/workspace-mainifest.json`, a condensed context file for the directory.
+*   Developed the first batch of scripts for workspace operational efficiency (from `scripts`: `benchmark.py`, `fetch_context.py`, `run_inference.ps1`, and `unsloth_cli.ps1`).
+*   `unsloth_cli` is a configured script to run and chat to harnessed, but limited, models through Powershell without a coding agent layer.
