@@ -1,3 +1,5 @@
+# Returns a structured JSON report of stale files and recently changed files
+
 import os
 import time
 import json

@@ -25,6 +25,7 @@ This file serves as a chronological log of all development work, experiments, an
 *   `unsloth_cli.ps1` is a configured script to run and chat to harnessed, but limited, models through Powershell without a coding agent layer.
 
 ### [2026-12-09]
-*   Created `@prime` skill to catch up in workspace and load the agent's "brain".
-*   Added `agents/skills/prime/SKILL.md` and `scripts/prime_prep.py`.
-*   Synced `LEDGER.md` (ran a test run with Qwen3.5-9B using the new `prime` skill).
+*   Created `@prime` skill to catch up in workspace and load the agent's "brain". Skill is not perfect, and models execute incorrect commands through Unsloth.
+*   Added `agents/skills/prime/SKILL.md`, the first skill of this workspace to give an agent context and report status, as well as `scripts/prime_prep.py`.
+*   Synced `LEDGER.md` (ran a test run with Qwen3.5-9B on Powershell using the new `prime` skill).
+*   Determined two things need configuring before starting actual AI/ML experimenting: **tools** (Unsloth's harness is inferior to other coding agents as of now) and **skills** (standard context loading, logging, and other repeatable workflows).
