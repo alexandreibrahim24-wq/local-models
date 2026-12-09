@@ -4,7 +4,11 @@ Welcome, Agent. This repository is a **Local AI Research Lab** focused on runnin
 
 Your objective is to assist in the engineering, experimentation, and automation of this local AI environment.
 
-## 🛠️ Operational Principles
+### Silent Reading Protocol
+* **Read Silently:** When asked to read a file, do not output the entire content of the file unless specifically requested or if the content is required to answer a specific question. Focus on extracting relevant information to minimize token usage and maintain context hygiene.
+
+### Status Reporting Protocol
+* **Workspace Status:** Whenever you are called for the first time or when the user asked for the current status of the workspace, you must consult the `LEDGER.md` file in the workspace root. Provide a summary of recent progress, active experiments, or pending tasks as documented therein.
 
 ### 1. Respect the Hardware Constraints
 The primary bottleneck is **Prompt Processing Speed** and **VRAM/RAM limitations**. 
