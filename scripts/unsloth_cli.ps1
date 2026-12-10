@@ -1,9 +1,56 @@
 # Full script to run a local model with tool-calling ability using Unsloth CLI in Powershell
+#
+# Usage:  powershell -File scripts/unsloth_cli.ps1 [-Model <name>] [-AutoApprove] [-MaxToolOutputChars 6000]
+# Config is read from .env in the workspace root (see .env.example):
+#   UNSLOTH_AUTH_TOKEN, OPENAI_COMPATIBLE_ENDPOINT, UNSLOTH_MODEL
+# Every command the model proposes is shown and needs your approval unless -AutoApprove is set.
 
-$ApiKey  = "$UNSLOTH_AUTH_TOKEN"
-$Model   = "unsloth/$MODEL"
-$BaseUrl = "$OPENAI_COMPATIBLE_ENDPOINT"
+param(
+    [string]$Model = "",
+    [switch]$AutoApprove,
+    [int]$MaxToolOutputChars = 6000
+)
+
+# Load KEY=VALUE pairs from the workspace .env into this process's environment (never printed).
+$EnvFile = Join-Path (Split-Path -Parent $PSScriptRoot) ".env"
+if (Test-Path $EnvFile) {
+    foreach ($Line in Get-Content $EnvFile) {
+        if ($Line -match '^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$' -and -not $Line.TrimStart().StartsWith('#')) {
+            $Val = $Matches[2].Trim('"').Trim("'")
+            if ($Val) { Set-Item -Path "Env:$($Matches[1])" -Value $Val }
+        }
+    }
+}
+
+if (-not $Model) { $Model = $env:UNSLOTH_MODEL }
+$Missing = @()
+if (-not $env:UNSLOTH_AUTH_TOKEN)         { $Missing += "UNSLOTH_AUTH_TOKEN" }
+if (-not $env:OPENAI_COMPATIBLE_ENDPOINT) { $Missing += "OPENAI_COMPATIBLE_ENDPOINT" }
+if (-not $Model)                          { $Missing += "UNSLOTH_MODEL (or -Model)" }
+if ($Missing.Count -gt 0) {
+    Write-Host "Missing configuration: $($Missing -join ', '). Set it in .env (see .env.example)." -ForegroundColor Red
+    exit 1
+}
+
+$ApiKey  = $env:UNSLOTH_AUTH_TOKEN
+$Model   = "unsloth/$Model"
+$BaseUrl = $env:OPENAI_COMPATIBLE_ENDPOINT.TrimEnd('/')
 $Url     = "$BaseUrl/chat/completions"
+
+# Runs a model-proposed command only after the user approves it; output is truncated to protect the context window.
+function Invoke-ModelCommand([string]$Command) {
+    Write-Host "[Tool] Proposed: $Command" -ForegroundColor Yellow
+    if (-not $AutoApprove) {
+        $Answer = Read-Host "Run this command? [y/N]"
+        if ($Answer -notmatch '^(y|yes)$') { return "(The user declined to run this command.)" }
+    }
+    $Output = Invoke-Expression $Command 2>&1 | Out-String
+    if ([string]::IsNullOrWhiteSpace($Output)) { return "(Command completed with no output)" }
+    if ($Output.Length -gt $MaxToolOutputChars) {
+        $Output = $Output.Substring(0, $MaxToolOutputChars) + "`n...[output truncated at $MaxToolOutputChars characters]"
+    }
+    return $Output
+}
 
 $Headers = @{
     "Authorization" = "Bearer $ApiKey"
@@ -62,7 +109,12 @@ while ($true) {
         }
         $Body = $Payload | ConvertTo-Json -Depth 10 -Compress
 
-        $Res = Invoke-RestMethod -Uri $Url -Method Post -Headers $Headers -Body ([System.Text.Encoding]::UTF8.GetBytes($Body))
+        try {
+            $Res = Invoke-RestMethod -Uri $Url -Method Post -Headers $Headers -Body ([System.Text.Encoding]::UTF8.GetBytes($Body))
+        } catch {
+            Write-Host "`nRequest failed: $($_.Exception.Message)" -ForegroundColor Red
+            break
+        }
         $Msg = $Res.choices[0].message
 
         # 1. Handle native OpenAI tool_calls
@@ -87,9 +139,7 @@ while ($true) {
 
             foreach ($Call in $Msg.tool_calls) {
                 $ArgsObj = $Call.function.arguments | ConvertFrom-Json
-                Write-Host "[Tool] Running: $($ArgsObj.command)" -ForegroundColor Yellow
-                $Output = Invoke-Expression $ArgsObj.command 2>&1 | Out-String
-                if ([string]::IsNullOrWhiteSpace($Output)) { $Output = "(Command completed with no output)" }
+                $Output = Invoke-ModelCommand $ArgsObj.command
 
                 $Messages.Add(@{
                     role         = "tool"
@@ -106,9 +156,7 @@ while ($true) {
                 if ($Parsed.name -eq "run_command" -and $Parsed.arguments.command) {
                     $Messages.Add(@{ role = "assistant"; content = [string]$Msg.content })
 
-                    Write-Host "[Tool] Running: $($Parsed.arguments.command)" -ForegroundColor Yellow
-                    $Output = Invoke-Expression $Parsed.arguments.command 2>&1 | Out-String
-                    if ([string]::IsNullOrWhiteSpace($Output)) { $Output = "(Command completed with no output)" }
+                    $Output = Invoke-ModelCommand $Parsed.arguments.command
 
                     $Messages.Add(@{
                         role    = "user"
