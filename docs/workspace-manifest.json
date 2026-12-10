@@ -1,37 +1,118 @@
 {
   "workspace_name": "local-models",
-  "last_updated": "2026-12-09",
+  "root_files": [
+    ".env.example",
+    ".gitignore",
+    "LEDGER.md",
+    "README.md"
+  ],
   "structure": {
     "agents": {
-      "description": "Governance and behavioral guidelines",
-      "subdirs": ["skills"],
-      "files": ["AGENTS.md"]
+      "description": "Agent briefing (AGENTS.md) and skills",
+      "files": [
+        "AGENTS.md"
+      ],
+      "dirs": {
+        "skills": {
+          "description": "Reusable agent workflows; each skill is a folder with SKILL.md",
+          "dirs": {
+            "prime": {
+              "files": [
+                "SKILL.md"
+              ]
+            }
+          }
+        }
+      }
     },
     "data": {
-      "description": "Datasets used for testing and training",
-      "subdirs": ["raw", "processed", "synthetic"]
+      "description": "Datasets (contents git-ignored; only folder descriptions are tracked)",
+      "dirs": {
+        "processed": {
+          "files": [
+            "processed.md"
+          ]
+        },
+        "raw": {
+          "files": [
+            "raw.md"
+          ]
+        },
+        "synthetic": {
+          "files": [
+            "synthetic.md"
+          ]
+        }
+      }
     },
     "docs": {
-      "description": "Documentation and strategic roadmaps",
-      "files": ["index.md", "workspace-agent-configuration.md"]
+      "description": "Strategy docs and this manifest",
+      "files": [
+        "index.md",
+        "workspace-agent-configuration.md",
+        "workspace-manifest.json"
+      ]
     },
     "models": {
-      "description": "Local storage for model weights (.gguf)",
-      "note": "Git-ignored"
+      "description": "Model weights (git-ignored) and registry.md (launch configs)",
+      "files": [
+        "models.md",
+        "registry.md"
+      ]
     },
     "notebooks": {
-      "description": "Jupyter/Colab notebooks for ML experiments"
+      "description": "Jupyter/Colab notebooks for ML experiments",
+      "files": [
+        "notebooks.md"
+      ]
     },
     "results": {
-      "description": "Experimental lab notebook",
-      "subdirs": ["logs", "metrics"]
+      "description": "Lab notebook: logs (git-ignored) and metrics (CSV + matrix)",
+      "dirs": {
+        "logs": {
+          "files": [
+            "evals-20261210-162819.jsonl",
+            "logs.md"
+          ]
+        },
+        "metrics": {
+          "files": [
+            "benchmark.csv",
+            "evals.csv",
+            "metrics.md",
+            "model-matrix.md"
+          ]
+        }
+      }
     },
     "scripts": {
-      "description": "Automation and utility scripts",
-      "files": []
+      "description": "Automation: benchmark, status report, manifest, local-model chat",
+      "files": [
+        "benchmark.py",
+        "build_manifest.py",
+        "fetch_context.py",
+        "llm_client.py",
+        "prime_prep.py",
+        "run_inference.ps1",
+        "scripts.md",
+        "unsloth_cli.ps1"
+      ]
     },
     "tests": {
-      "description": "Model integrity and performance verification"
+      "description": "Golden-set evals (tests/evals/*.jsonl) and their runner",
+      "files": [
+        "run_evals.py",
+        "tests.md"
+      ],
+      "dirs": {
+        "evals": {
+          "files": [
+            "candidate_scoring.jsonl",
+            "email_drafting.jsonl",
+            "ledger_summary.jsonl"
+          ]
+        }
+      }
     }
   }
 }
