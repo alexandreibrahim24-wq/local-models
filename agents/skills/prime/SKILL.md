@@ -1,20 +1,27 @@
+---
+name: prime
+description: Catch up on the local-models workspace at the start of a session. Runs
+  a status script, loads the agent briefing, ledger and manifest, then reports git
+  sync state, uncommitted files and recent activity. Use when the user says "prime",
+  "@prime", or asks for the workspace status.
+---
+
 # Prime Ritual
 
-## Phase 1: Automated Synchronization
-1. **Run Preparation Script:** Execute `python scripts/prime_prep.py`.
-2. **Git Sync:** Run `git pull --rebase --autostash`.
-3. **Deterministic Cleanup:**
-   - **If `stale_files` is NOT empty:** List them in the report with a message urging the user to commit them.
-   - **If `recently_changed` is NOT empty:** List them in the report and **do not** modify them.
+Run the steps in order. Do not modify, commit, pull or delete anything.
 
-## Phase 2: Context Loading
-1. **Load `agents/AGENTS.md`** (Behavioral constraints).
-2. **Load `LEDGER.md`** (Project timeline).
-3. **Load `docs/workspace-manifest.json`** (Directory topology).
+## 1. Status script
+Run `py scripts/prime_prep.py` (use bash, powershell, or cmd).
+It prints five lines: Workspace, Sync, Manifest, Uncommitted, Active. Keep that output for the report.
 
-## Phase 3: Report
-Provide a concise report:
-1. **Workspace Summary:** (One line)
-2. **Sync Status:** (e.g., "Git up-to-date." or "2 files uncomitted from previous session: <`1st file name`>, <`2nd file name`>)
-3. **Active Files:** (List files touched < 1hr ago)
-4. **"Ready."**
+## 2. Load context (read silently, do not echo)
+1. `agents/AGENTS.md`: behavioral constraints.
+2. `LEDGER.md`: project timeline. Note the last entry and any pending tasks.
+3. `docs/workspace-manifest.json`: directory topology.
+
+## 3. Report
+Reply with exactly:
+1. **Workspace Summary:** one line, using the latest LEDGER entry.
+2. **Sync Status:** the Sync, Manifest and Uncommitted lines from the script. If anything is uncommitted, the branch is behind, or the manifest is STALE, tell the user (do not act on it).
+3. **Active Files:** the Active line from the script.
+4. **Ready.**

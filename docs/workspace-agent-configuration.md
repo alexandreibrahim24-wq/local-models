@@ -28,7 +28,7 @@ This document compares two primary methods for optimizing local AI model perform
 ### 2. Context Condensation Implementation (The "Information" Layer)
 *Goal: Minimize Time-to-First-Word (TTFW) by reducing the token count in the agent's briefing.*
 
-1.  **Hierarchical Summarization:** Instead of sending full files, create a `docs/workspace-summary.md` that provides a high-level map of the project.
+1.  **Hierarchical Summarization:** Instead of sending full files, use the generated `docs/workspace-manifest.json` (built by `scripts/build_manifest.py`) as the high-level map of the project.
 2.  **Token-Efficient Prompting:** Use XML tags (`<project_map>`, `<current_task>`) and remove linguistic "fluff" from system instructions.
 3.  **On-Demand Context (RAG Lite):** Implement a mechanism (via scripts) that only attaches the specific file content being discussed, rather than the entire directory.
 
