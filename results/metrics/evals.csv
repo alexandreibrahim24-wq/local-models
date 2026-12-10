@@ -1,0 +1,31 @@
+timestamp,label,model,suite,case_id,passed,failed_checks,completion_tokens,ttfw_s,gen_tps,status
+2026-12-10T16:28:19,baseline ctx32k,unsloth/qwen2.5-coder-3b-instruct-gguf:q4_k_m,candidate_scoring,strong-1,1,,38,0.61,16.2,ok
+2026-12-10T16:28:22,baseline ctx32k,unsloth/qwen2.5-coder-3b-instruct-gguf:q4_k_m,candidate_scoring,strong-2,1,,46,0.39,16.2,ok
+2026-12-10T16:28:25,baseline ctx32k,unsloth/qwen2.5-coder-3b-instruct-gguf:q4_k_m,candidate_scoring,irrelevant-1,1,,26,0.35,16.3,ok
+2026-12-10T16:28:27,baseline ctx32k,unsloth/qwen2.5-coder-3b-instruct-gguf:q4_k_m,candidate_scoring,irrelevant-2,1,,30,0.33,16.2,ok
+2026-12-10T16:28:29,baseline ctx32k,unsloth/qwen2.5-coder-3b-instruct-gguf:q4_k_m,candidate_scoring,partial-1,0,"json_field score=3 outside [4, 7]",62,0.33,16.3,ok
+2026-12-10T16:28:33,baseline ctx32k,unsloth/qwen2.5-coder-3b-instruct-gguf:q4_k_m,candidate_scoring,partial-2,1,,54,0.36,16.2,ok
+2026-12-10T16:28:37,baseline ctx32k,unsloth/qwen2.5-coder-3b-instruct-gguf:q4_k_m,candidate_scoring,junior,1,,42,0.36,15.5,ok
+2026-12-10T16:28:40,baseline ctx32k,unsloth/qwen2.5-coder-3b-instruct-gguf:q4_k_m,candidate_scoring,overqualified,1,,60,0.36,15.6,ok
+2026-12-10T16:28:44,baseline ctx32k,unsloth/qwen2.5-coder-3b-instruct-gguf:q4_k_m,candidate_scoring,strong-ap,1,,48,0.3,16.1,ok
+2026-12-10T16:28:47,baseline ctx32k,unsloth/qwen2.5-coder-3b-instruct-gguf:q4_k_m,candidate_scoring,irrelevant-ap,1,,30,0.36,16.1,ok
+2026-12-10T16:28:49,baseline ctx32k,unsloth/qwen2.5-coder-3b-instruct-gguf:q4_k_m,email_drafting,reschedule,1,,90,0.32,16.3,ok
+2026-12-10T16:28:55,baseline ctx32k,unsloth/qwen2.5-coder-3b-instruct-gguf:q4_k_m,email_drafting,decline-vendor,0,not_contains: found ['['],131,0.38,16.2,ok
+2026-12-10T16:29:04,baseline ctx32k,unsloth/qwen2.5-coder-3b-instruct-gguf:q4_k_m,email_drafting,invoice-chase,0,not_contains: found ['['],94,0.37,16.3,ok
+2026-12-10T16:29:10,baseline ctx32k,unsloth/qwen2.5-coder-3b-instruct-gguf:q4_k_m,email_drafting,thank-candidate,1,,43,0.33,16.2,ok
+2026-12-10T16:29:13,baseline ctx32k,unsloth/qwen2.5-coder-3b-instruct-gguf:q4_k_m,email_drafting,out-of-office,0,not_contains: found ['['],59,0.35,16.2,ok
+2026-12-10T16:29:16,baseline ctx32k,unsloth/qwen2.5-coder-3b-instruct-gguf:q4_k_m,email_drafting,review-request,1,,113,0.37,16.3,ok
+2026-12-10T16:29:24,baseline ctx32k,unsloth/qwen2.5-coder-3b-instruct-gguf:q4_k_m,email_drafting,cold-outreach,0,not_contains: found ['guarantee']; not_contains: found ['[']; max_words: 154 > 110,184,0.38,16.3,ok
+2026-12-10T16:29:35,baseline ctx32k,unsloth/qwen2.5-coder-3b-instruct-gguf:q4_k_m,email_drafting,late-delivery,0,not_contains: found ['[']; max_words: 136 > 130,163,0.36,16.2,ok
+2026-12-10T16:29:46,baseline ctx32k,unsloth/qwen2.5-coder-3b-instruct-gguf:q4_k_m,email_drafting,confirm-attendance,0,not_contains: found ['['],38,0.36,16.1,ok
+2026-12-10T16:29:48,baseline ctx32k,unsloth/qwen2.5-coder-3b-instruct-gguf:q4_k_m,email_drafting,policy-announcement,1,,115,0.35,16.3,ok
+2026-12-10T16:29:56,baseline ctx32k,unsloth/qwen2.5-coder-3b-instruct-gguf:q4_k_m,ledger_summary,last-date,1,,11,1.02,16.1,ok
+2026-12-10T16:29:57,baseline ctx32k,unsloth/qwen2.5-coder-3b-instruct-gguf:q4_k_m,ledger_summary,gen-speed,1,,19,0.33,16.2,ok
+2026-12-10T16:29:59,baseline ctx32k,unsloth/qwen2.5-coder-3b-instruct-gguf:q4_k_m,ledger_summary,why-reduced,1,,20,0.36,16.2,ok
+2026-12-10T16:30:00,baseline ctx32k,unsloth/qwen2.5-coder-3b-instruct-gguf:q4_k_m,ledger_summary,todos,1,,16,0.32,16.1,ok
+2026-12-10T16:30:02,baseline ctx32k,unsloth/qwen2.5-coder-3b-instruct-gguf:q4_k_m,ledger_summary,backend,1,,4,0.36,15.7,ok
+2026-12-10T16:30:02,baseline ctx32k,unsloth/qwen2.5-coder-3b-instruct-gguf:q4_k_m,ledger_summary,drafting-model,1,,9,0.36,16.1,ok
+2026-12-10T16:30:03,baseline ctx32k,unsloth/qwen2.5-coder-3b-instruct-gguf:q4_k_m,ledger_summary,one-sentence,1,,68,0.34,16.0,ok
+2026-12-10T16:30:08,baseline ctx32k,unsloth/qwen2.5-coder-3b-instruct-gguf:q4_k_m,ledger_summary,download-size,1,,5,0.64,16.0,ok
+2026-12-10T16:30:08,baseline ctx32k,unsloth/qwen2.5-coder-3b-instruct-gguf:q4_k_m,ledger_summary,yes-no,1,,2,0.39,15.5,ok
+2026-12-10T16:30:09,baseline ctx32k,unsloth/qwen2.5-coder-3b-instruct-gguf:q4_k_m,ledger_summary,dates-list,1,,39,0.36,16.2,ok

@@ -1,0 +1,5 @@
+timestamp,label,model,target_ctx,prompt_tokens,cache_tokens,completion_tokens,ttfw_s,prompt_tps,gen_tps,total_s,ram_used_gb,source,status,error
+2026-12-10T15:59:12,baseline ctx32k,unsloth/qwen2.5-coder-3b-instruct-gguf:q4_k_m,4096,2590,0,57,14.79,176.2,13.7,18.9,18.09,server_timings,ok,
+2026-12-10T15:59:31,baseline ctx32k,unsloth/qwen2.5-coder-3b-instruct-gguf:q4_k_m,16384,10265,0,58,155.54,66.0,15.4,159.25,18.29,server_timings,ok,
+2026-12-10T16:02:11,baseline ctx32k,unsloth/qwen2.5-coder-3b-instruct-gguf:q4_k_m,32768,20488,0,91,608.95,33.7,9.1,618.89,18.3,server_timings,ok,
+2026-12-10T16:12:29,baseline ctx32k,unsloth/qwen2.5-coder-3b-instruct-gguf:q4_k_m,65536,,,,0.48,,,0.48,19.34,wall_clock,ok,

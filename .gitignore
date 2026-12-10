@@ -1,6 +1,12 @@
-﻿*.log
+*.log
 __pycache__/
 unsloth_logs/
+unsloth-tmp/
+.ipynb_checkpoints/
+.venv/
+.env
+
+# Model weights
 *.gguf
 *.bin
-.env
+*.safetensors
