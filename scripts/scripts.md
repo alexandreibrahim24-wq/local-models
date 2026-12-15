@@ -11,3 +11,4 @@ This directory contains automation and utility scripts (e.g., PowerShell wrapper
 | `run_inference.ps1` | N/A | **Stub (comment only).** Planned: route requests to the local server instead of Anthropic's cloud. |
 | `unsloth_cli.ps1` | 2026-12-09 | Chat with a local model with a `run_command` tool in PowerShell. Reads `.env`; asks approval before each command. |
 | `prime_prep.py` | 2026-12-09 | Prints a compact git sync / uncommitted / recently-changed report for the `prime` ritual. Run with `py`. |
+| `git-commit-iterator.sh` | 2026-12-15 | Retrieves a repository's commit history, added to enable the `learn` skill to retrieve lessons from earlier sessions |

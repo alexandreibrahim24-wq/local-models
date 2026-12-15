@@ -48,3 +48,11 @@ This file serves as a chronological log of all development work, experiments, an
     *   `build_manifest.py` was created to automatically sync `docs/workspace-manifest.json` to the workspace structure.
     *   `llm_client.py` was added to chat with models using OpenAI-API-compatible endpoints, retrieving necessary info upon inference.
     *   The first synthetic eval sets were added to `tests/evals`, details in `test/tests.md`.
+
+### [2026-12-15]
+
+*   Added 2 new agent skills for logging and learning from mistakes: `log`, and `learn`(in `agents/skills`).
+*   `learn` will create a new file called `LESSONS.md` at the repo root when used the first time.
+*   Created beta versions of 4 new skills for workspace efficieny: `context-optimizer`, `eval-analyst`, `experiment-logger`, `manifest-sync`.
+*   Added `scripts/git-commit-iterator.sh` as a way to view commit history easily using `learn` skill. Updated `scripts/scripts.md`.
+*   Next objective: start on model evals and determine the distribution of workspace functions to different assistant local AI models (`Gemma-4-26B-A3B-it-qat-GGUF` is the current assistant, but the assistant should be mixed between other models).
