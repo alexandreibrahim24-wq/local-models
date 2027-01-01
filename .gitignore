@@ -10,3 +10,6 @@ unsloth-tmp/
 *.gguf
 *.bin
 *.safetensors
+
+# Veritate
+Veritate/

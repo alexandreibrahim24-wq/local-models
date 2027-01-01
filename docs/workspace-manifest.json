@@ -16,6 +16,36 @@
         "skills": {
           "description": "Reusable agent workflows; each skill is a folder with SKILL.md",
           "dirs": {
+            "context-optimizer": {
+              "files": [
+                "SKILL.md"
+              ]
+            },
+            "eval-analyst": {
+              "files": [
+                "SKILL.md"
+              ]
+            },
+            "experiment-logger": {
+              "files": [
+                "SKILL.md"
+              ]
+            },
+            "learn": {
+              "files": [
+                "SKILL.md"
+              ]
+            },
+            "log": {
+              "files": [
+                "SKILL.md"
+              ]
+            },
+            "manifest-sync": {
+              "files": [
+                "SKILL.md"
+              ]
+            },
             "prime": {
               "files": [
                 "SKILL.md"
@@ -48,6 +78,7 @@
     "docs": {
       "description": "Strategy docs and this manifest",
       "files": [
+        "agentic-training-and-deployment-roadmap.md",
         "index.md",
         "workspace-agent-configuration.md",
         "workspace-manifest.json"
@@ -63,7 +94,8 @@
     "notebooks": {
       "description": "Jupyter/Colab notebooks for ML experiments",
       "files": [
-        "notebooks.md"
+        "notebooks.md",
+        "veritate_80m_chat50mb_colab.ipynb"
       ]
     },
     "results": {
@@ -91,6 +123,7 @@
         "benchmark.py",
         "build_manifest.py",
         "fetch_context.py",
+        "git-commit-iterator.sh",
         "llm_client.py",
         "prime_prep.py",
         "run_inference.ps1",
