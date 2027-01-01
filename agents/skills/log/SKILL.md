@@ -1,47 +1,77 @@
 ---
 name: log
-description: End-of-session ritual. Records the work, keeps the context honest, saves and backs everything up. Run it when you finish a chunk of work, always at the end of a session, and any time you've done something worth keeping.
+description: End-of-session ritual for the local-models workspace. Captures debugging lessons, updates LEDGER.md, syncs docs and workspace-manifest.json, checks privacy/gitignore hygiene, and commits/pushes changes. Run at the end of a session or after completing a meaningful chunk of work.
 ---
 
-# Log Ritual
+# Log Ritual (`local-models`)
 
-## The four checks, in order
+Run these checks in order at the end of a session or after finishing a chunk of work.
 
-### 0. Capture lessons (`@learn`)
+## 0. Capture lessons (`learn`)
 
-Skip this check if the session was pure conversation or only a small fix. Otherwise run the `learn` skill: it adds mistakes and their prevention to `LESSONS.md`. It does not commit; check 3 does. Anything it created or changed counts as work for check 1.
+Skip if the session was pure conversation or a minor edit. Otherwise follow `agents/skills/learn/SKILL.md` to append any debugging lessons, root causes, or reusable ML/tooling patterns to `LESSONS.md` (append-only). Do not commit yet; Check 4 handles git.
 
-### 1. Ledger completeness
+## 1. Update `LEDGER.md` (and lab records)
 
-**You are the backstop here, not the mechanism.** Rows should already have been written as the work happened, per the standing rule in AGENTS.md. Walk what happened this session (files created or changed, decisions made, things built or shipped) and check each one has a row in `ledger/<seat>.md` (your seat's file, never anyone else's). Append only what slipped through, at the bottom of the file (oldest to newest, per AGENTS.md):
+Append to `LEDGER.md` under today's `### [YYYY-MM-DD]` heading (create the heading if it does not exist yet; keep chronological order, oldest to newest):
 
+```markdown
+### [YYYY-MM-DD]
+
+*   <High-level summary of the session's work, experiments, or decisions.>
+*   **Added:**
+    *   `path/to/file`: <brief purpose>
+*   **Updated:**
+    *   `path/to/file`: <what changed>
+*   Next objective: <clear next step for the next session>
 ```
-- YYYY-MM-DD HH:MM · <seat> · <area>/<type> · <one-line summary>
-```
 
-Types: `build` (something made), `decision` (a choice that shapes future work), `ship` (something went out), `research`, `note`. Area is whatever part of the business it touched (content, sales, ops, finance, workspace...). A pure-conversation session with nothing produced needs no rows, say so and skip to check 3. If you find you're writing more than a couple of rows here, the passive rule isn't firing during the session; say so plainly so it gets fixed.
+If experiments, benchmarks, or evals were run this session, verify that:
+*   Speed/quality measurements are recorded in `results/metrics/` (`benchmark.csv`, `evals.csv`, `model-matrix.md`).
+*   Any new models or launch flags are recorded in `models/registry.md`.
 
-### 2. Context drift
+If the session was pure conversation with no files changed or decisions made, note that and skip to Check 4.
 
-Did anything this session change what the context docs say? A strategy shift, a new offer, a team change, a tool added? For each drift, propose the specific edit ("strategy.md still says X; today you decided Y, update it?"). Apply on approval, never silently. If something private landed in a shared folder, flag it and offer to move it to `private/`.
+## 2. Sync manifest & check context drift
 
-And the constitution: if the workspace gained a capability or changed shape this session, make sure AGENTS.md says so (tool routing lines included).
+1.  **Manifest sync:** If any files or directories were added, removed, or renamed, run `python scripts/build_manifest.py` (or `py scripts/build_manifest.py`) so `docs/workspace-manifest.json` stays current.
+2.  **Index & context drift:** Check whether any core docs are now out of date:
+    *   `docs/index.md` — new documents added to `docs/`.
+    *   `models/registry.md` — new models, quantizations, or launch configs.
+    *   `README.md` — optimization checklist progress or major findings.
+    *   `agents/AGENTS.md` — only if workspace rules, privacy rules, or core tool routing changed.
+    *   For minor mechanical updates (e.g., adding a new doc to `docs/index.md`), apply directly; for strategy or rule changes, propose the specific edit for approval first.
 
-### 3. Save + back up
+## 3. Privacy & `.gitignore` check
 
-```bash
+Run `git status` and inspect every untracked or modified file before staging. Verify **none** of the following will be committed:
+*   Model weights (`*.gguf`, `*.bin`, `*.safetensors`)
+*   Raw logs (`*.log`, `results/logs/*.jsonl` unless intentionally tracked)
+*   Secrets or environment files (`.env`)
+*   Private or raw local datasets (`data/raw/`, personal documents)
+
+If anything sensitive or oversized appears in `git status`, stop and flag it to the user before staging.
+
+## 4. Save + back up
+
+```powershell
 git add -A
 git commit -m "<type>: <plain one-line summary of the session>"
 git pull --rebase --autostash
 git push
 ```
 
-- Narrate in one line: "Saved and backed up: <summary>."
-- If the push is rejected because a teammate pushed first: pull-rebase again and retry, up to 3 times, narrated simply ("Sarah saved work while we did, merging, done.").
-- **If a real conflict appears** (same doc edited by two people): never show conflict markers. Read both versions, explain the difference in plain English, propose merged text that keeps both intents, apply on approval, continue.
-- If there's no remote yet (backup phase was skipped in the install): commit locally, then remind gently, "your work is saved on this machine, but not backed up to the cloud yet. Say 'set up my backup' any time."
-- If offline: commit locally, say so, move on. The next /log pushes it.
+*   Use conventional prefixes: `docs:`, `exp:`, `scripts:`, `skills:`, `evals:`, `fix:`, `chore:`.
+*   If the push is rejected because the remote is ahead, pull with `--rebase --autostash` and retry.
+*   If a merge conflict occurs, do not dump raw conflict markers—summarize both sides in plain English, propose a merged version, and apply on approval.
+*   If offline or network-restricted, commit locally and note that the next `/log` (or manual `git push`) will sync to the remote.
 
 ## Report
 
-One short block: the ledger rows written, any context updates applied, and the save/backup status. Then: "see you at the next @prime."
+Reply with one compact summary block:
+1.  **Lessons:** added to `LESSONS.md` or skipped.
+2.  **Ledger:** summary of the `LEDGER.md` entry written.
+3.  **Context & Manifest:** docs updated and manifest status (`python scripts/prime_prep.py` should show `Manifest: current`).
+4.  **Git & Privacy Check:** confirmed clean of weights/logs/private data, plus commit/push status.
+
+End with: **Ready for the next `@prime`.**
