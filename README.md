@@ -8,7 +8,7 @@ The development of the big AI labs' models over the last few years has been outs
 This workspace is organized to support a professional ML engineering workflow, separating data, models, and experimental results.
 
 *   **`agents/`**: `AGENTS.md` (the rules every agent follows) and `skills/` (e.g. `prime`).
-*   **`docs/`**: Strategy doc and the generated `workspace-manifest.json`.
+*   **`docs/`**: Strategy and referene docs, plus the generated `workspace-manifest.json`.
 *   **`data/`**: Contains datasets used for testing and training (contents are git-ignored).
     *   `raw/`: Original, unmodified datasets.
     *   `processed/`: Cleaned and formatted data ready for training.
@@ -92,3 +92,13 @@ Measure each change with `py scripts/benchmark.py --label <config>` and `py test
 * [ ] Enable Quantized KV cache and Flash Attention.
 * [ ] Implement prompt-cache reuse in llama.cpp.
 * [ ] Configure IDE to prevent prompt-prefix changes (to preserve caching).
+
+---
+
+## 🔬 Veritate (Glass-Box Lab)
+
+Alongside Unsloth Studio (`llama.cpp`) for pretrained GGUF assistants, this workspace includes a local, git-ignored checkout of **Veritate** (by Carpathian, LLC)—a byte-level (`vocab=256`, `seq=1024`) INT8/ternary transformer training, CPU-inference, and **Project MRI** interpretability platform.
+
+*   **Role in this workspace:** Hands-on deep-learning & interpretability lab (training small models from scratch on Colab, inspecting per-byte attention/FFN activations/entropy locally, and experimenting with QAT and narrow tool-calling).
+*   **First Trained Model (`anubis_80m`):** 80M byte-level transformer trained from scratch on `chat_50mb` via [`notebooks/veritate_80m_chat50mb_colab.ipynb`](notebooks/veritate_80m_chat50mb_colab.ipynb) (6,400 steps, val CE `0.0391`), exported to an 82 MB INT8 `veritate.bin`, and run locally in Veritate's dashboard.
+*   **Known Hardware Note:** Veritate's C engine (`veritate.exe`) currently hits an AVX-512 dispatch issue on this AVX2-only Core Ultra 7 255U (`0xC000001D`), so local runs use the PyTorch backend until patched.
